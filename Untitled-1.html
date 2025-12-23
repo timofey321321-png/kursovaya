@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMarket - Маркетплейс онлайн-курсов</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .auth-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .auth-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3e9ff 100%);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 60px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: var(--dark);
+        }
+
+        .hero-text h1 span {
+            color: var(--primary);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .search-bar {
+            display: flex;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 30px 0 0 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-bar input:focus {
+            border-color: var(--primary);
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 30px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .search-bar button:hover {
+            background: var(--secondary);
+        }
+
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Categories */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .category-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .category-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Featured Courses */
+        .course-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid #eee;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .course-image {
+            height: 180px;
+            width: 100%;
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .course-content {
+            padding: 25px;
+        }
+
+        .course-category {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .course-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .course-rating {
+            color: var(--warning);
+        }
+
+        .course-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .course-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-primary, .btn-secondary {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: #f0f2ff;
+        }
+
+        /* Instructors */
+        .instructors {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .instructor-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .instructor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .instructor-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 5px solid #f0f2ff;
+        }
+
+        .instructor-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .instructor-rating {
+            color: var(--warning);
+            margin: 10px 0;
+        }
+
+        /* Cart Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-modal {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            border-radius: 20px;
+            padding: 30px;
+            overflow-y: auto;
+            transform: translateY(50px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .cart-modal {
+            transform: translateY(0);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .cart-items {
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #bbb;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .stats {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .user-actions .auth-btn {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .course-filters {
+                gap: 10px;
+            }
+            
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-bar {
+                flex-direction: column;
+            }
+            
+            .search-bar input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .search-bar button {
+                border-radius: 30px;
+                padding: 15px;
+            }
+            
+            .course-actions {
+                flex-direction: column;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    EduMarket
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#home">Главная</a>
+                    <a href="#courses">Курсы</a>
+                    <a href="#categories">Категории</a>
+                    <a href="#instructors">Преподаватели</a>
+                    <a href="#about">О нас</a>
+                </div>
+                
+                <div class="user-actions">
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart fa-lg"></i>
+                        <span class="cart-count">2</span>
+                    </div>
+                    <button class="auth-btn" id="authBtn">Войти</button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Найдите <span>идеальный курс</span> для вашего развития</h1>
+                    <p>Более 5000 курсов по программированию, дизайну, маркетингу и другим направлениям от лучших экспертов</p>
+                    
+                    <div class="search-bar">
+                        <input type="text" placeholder="Какой курс вы ищете?">
+                        <button><i class="fas fa-search"></i> Найти</button>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>5000+</h3>
+                            <p>Курсов</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>1200+</h3>
+                            <p>Преподавателей</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>150K+</h3>
+                            <p>Студентов</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Обучение онлайн">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="container" id="categories">
+        <div class="section-title">
+            <h2>Популярные категории</h2>
+            <p>Исследуйте курсы по самым востребованным направлениям</p>
+        </div>
+        
+        <div class="categories">
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3>Программирование</h3>
+                <p>450 курсов</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon" style="background: linear-gradient(135deg, #f72585, #b5179e);">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3>Дизайн</h3>
+                <p>320 курсов</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon" style="background: linear-gradient(135deg, #4cc9f0, #4895ef);">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Маркетинг</h3>
+                <p>280 курсов</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon" style="background: linear-gradient(135deg, #f8961e, #f3722c);">
+                    <i class="fas fa-business-time"></i>
+                </div>
+                <h3>Бизнес</h3>
+                <p>390 курсов</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section class="container" id="courses">
+        <div class="section-title">
+            <h2>Рекомендуемые курсы</h2>
+            <p>Самые популярные курсы этой недели</p>
+        </div>
+        
+        <div class="course-filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="programming">Программирование</button>
+            <button class="filter-btn" data-filter="design">Дизайн</button>
+            <button class="filter-btn" data-filter="marketing">Маркетинг</button>
+            <button class="filter-btn" data-filter="business">Бизнес</button>
+        </div>
+        
+        <div class="courses-grid">
+            <!-- Course 1 -->
+            <div class="course-card" data-category="programming">
+                <div class="course-image">
+                    <div class="course-badge">Бестселлер</div>
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Python">
+                </div>
+                <div class="course-content">
+                    <div class="course-category">Программирование</div>
+                    <h3 class="course-title">Полный курс Python с нуля до PRO</h3>
+                    <p class="course-description">Освойте Python для веб-разработки, анализа данных и машинного обучения</p>
+                    
+                    <div class="course-meta">
+                        <div class="course-rating">
+                            <i class="fas fa-star"></i> 4.9 (1250)
+                        </div>
+                        <div class="course-duration">
+                            <i class="far fa-clock"></i> 56 часов
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">12 990 ₽</div>
+                    
+                    <div class="course-actions">
+                        <button class="btn-primary add-to-cart" data-course="Python PRO">В корзину</button>
+                        <a href="#" class="btn-secondary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Course 2 -->
+            <div class="course-card" data-category="design">
+                <div class="course-image">
+                    <div class="course-badge" style="background: #f8961e;">Новый</div>
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="UI/UX Дизайн">
+                </div>
+                <div class="course-content">
+                    <div class="course-category">Дизайн</div>
+                    <h3 class="course-title">UI/UX Дизайн с нуля</h3>
+                    <p class="course-description">Создание интерфейсов и user experience для веб и мобильных приложений</p>
+                    
+                    <div class="course-meta">
+                        <div class="course-rating">
+                            <i class="fas fa-star"></i> 4.8 (890)
+                        </div>
+                        <div class="course-duration">
+                            <i class="far fa-clock"></i> 42 часа
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">9 990 ₽</div>
+                    
+                    <div class="course-actions">
+                        <button class="btn-primary add-to-cart" data-course="UI/UX Дизайн">В корзину</button>
+                        <a href="#" class="btn-secondary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Course 3 -->
+            <div class="course-card" data-category="marketing">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Маркетинг">
+                </div>
+                <div class="course-content">
+                    <div class="course-category">Маркетинг</div>
+                    <h3 class="course-title">Digital-маркетинг 2024</h3>
+                    <p class="course-description">Полный курс по продвижению в социальных сетях и интернет-рекламе</p>
+                    
+                    <div class="course-meta">
+                        <div class="course-rating">
+                            <i class="fas fa-star"></i> 4.7 (760)
+                        </div>
+                        <div class="course-duration">
+                            <i class="far fa-clock"></i> 38 часов
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">8 500 ₽</div>
+                    
+                    <div class="course-actions">
+                        <button class="btn-primary add-to-cart" data-course="Digital-маркетинг">В корзину</button>
+                        <a href="#" class="btn-secondary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructors -->
+    <section class="container" id="instructors">
+        <div class="section-title">
+            <h2>Наши преподаватели</h2>
+            <p>Обучайтесь у экспертов с реальным опытом работы</p>
+        </div>
+        
+        <div class="instructors">
+            <div class="instructor-card">
+                <div class="instructor-avatar">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Алексей Петров">
+                </div>
+                <h3>Алексей Петров</h3>
+                <p>Senior Python Developer</p>
+                <div class="instructor-rating">
+                    <i class="fas fa-star"></i> 4.9
+                </div>
+                <p>8 курсов • 12500 студентов</p>
+            </div>
+            
+            <div class="instructor-card">
+                <div class="instructor-avatar">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Мария Иванова">
+                </div>
+                <h3>Мария Иванова</h3>
+                <p>Lead UI/UX Designer</p>
+                <div class="instructor-rating">
+                    <i class="fas fa-star"></i> 4.8
+                </div>
+                <p>6 курсов • 8900 студентов</p>
+            </div>
+            
+            <div class="instructor-card">
+                <div class="instructor-avatar">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Дмитрий Смирнов">
+                </div>
+                <h3>Дмитрий Смирнов</h3>
+                <p>Digital Marketing Director</p>
+                <div class="instructor-rating">
+                    <i class="fas fa-star"></i> 4.7
+                </div>
+                <p>5 курсов • 10200 студентов</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h2>Корзина покупок</h2>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be added here dynamically -->
+            </div>
+            
+            <div class="cart-total">
+                <span>Итого:</span>
+                <span id="cartTotal">0 ₽</span>
+            </div>
+            
+            <button class="btn-primary" style="width: 100%; padding: 15px;">Оформить заказ</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>EduMarket</h3>
+                    <p>Крупнейшая платформа для онлайн-обучения с курсами от лучших экспертов индустрии.</p>
+                    <div style="margin-top: 20px;">
+                        <i class="fab fa-vk fa-lg" style="margin-right: 15px; cursor: pointer;"></i>
+                        <i class="fab fa-telegram fa-lg" style="margin-right: 15px; cursor: pointer;"></i>
+                        <i class="fab fa-youtube fa-lg" style="cursor: pointer;"></i>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Категории</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Программирование</a></li>
+                        <li><a href="#">Дизайн</a></li>
+                        <li><a href="#">Маркетинг</a></li>
+                        <li><a href="#">Бизнес</a></li>
+                        <li><a href="#">Фотография</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Компания</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Карьера</a></li>
+                        <li><a href="#">Преподавателям</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Помощь</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@edumarket.ru</li>
+                        <li><i class="fas fa-phone"></i> 8 (800) 123-45-67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Образцова, 25</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 EduMarket. Все права защищены. Курсовая работа по веб-разработке.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Инициализация данных
+        let cart = [
+            { id: 1, name: "Полный курс Python", price: 12990, quantity: 1 },
+            { id: 2, name: "UI/UX Дизайн с нуля", price: 9990, quantity: 1 }
+        ];
+        
+        let courses = [
+            { id: 1, name: "Python PRO", category: "programming", price: 12990 },
+            { id: 2, name: "UI/UX Дизайн", category: "design", price: 9990 },
+            { id: 3, name: "Digital-маркетинг", category: "marketing", price: 8500 },
+            { id: 4, name: "Data Science", category: "programming", price: 14990 },
+            { id: 5, name: "Финансы для бизнеса", category: "business", price: 11500 }
+        ];
+        
+        // DOM элементы
+        const cartIcon = document.getElementById('cartIcon');
+        const cartModal = document.getElementById('cartModal');
+        const closeModal = document.getElementById('closeModal');
+        const cartItemsContainer = document.getElementById('cartItems');
+        const cartTotalElement = document.getElementById('cartTotal');
+        const cartCountElement = document.querySelector('.cart-count');
+        const authBtn = document.getElementById('authBtn');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const courseCards = document.querySelectorAll('.course-card');
+        const addToCartBtns = document.querySelectorAll('.add-to-cart');
+        const searchInput = document.querySelector('.search-bar input');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        // Открытие/закрытие корзины
+        cartIcon.addEventListener('click', () => {
+            cartModal.classList.add('active');
+            updateCartDisplay();
+        });
+        
+        closeModal.addEventListener('click', () => {
+            cartModal.classList.remove('active');
+        });
+        
+        // Закрытие корзины при клике вне её
+        cartModal.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                cartModal.classList.remove('active');
+            }
+        });
+        
+        // Обновление отображения корзины
+        function updateCartDisplay() {
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            let totalCount = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                totalCount += item.quantity;
+                
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                cartItemElement.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <div class="cart-item-price">${item.price} ₽ × ${item.quantity}</div>
+                    </div>
+                    <div>
+                        <div class="cart-item-price">${itemTotal} ₽</div>
+                        <button class="cart-item-remove" data-id="${item.id}">Удалить</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItemElement);
+            });
+            
+            cartTotalElement.textContent = `${total} ₽`;
+            cartCountElement.textContent = totalCount;
+            
+            // Добавляем обработчики для кнопок удаления
+            document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    removeFromCart(id);
+                });
+            });
+        }
+        
+        // Добавление в корзину
+        addToCartBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const course
